@@ -1,24 +1,14 @@
 # Схема БД
-### Graph representation
+### SQL:
+![](https://img11.postila.ru/resize?w=371&src=%2Fdata%2F03%2F86%2F01%2F9e%2F0386019e668f0e1b94b838071ffc70872a21d5439a09f70fe9904e55e01044f5.png)
+
+### Graph representation (NOSQL)
 ![](https://img11.postila.ru/resize?w=451&src=%2Fdata%2F8d%2Fed%2Fd3%2Fae%2F8dedd3aec856924adb4794869ae5e03b4040561443bb57a7fd8d30962a15e74e.png)
-### NOSQL
-```
-<Relationship id=1
-nodes=(
-<Node id=4 labels=frozenset({'Давыдовы'}) 
-properties={'firstName': 'Анатолий', 'lastName': 'Давыдов', 
-'bornDate': neo4j.time.DateTime(1973, 11, 26, 0, 0, 0.0), 
-'middleName': 'Николаевич', 'socialStatus': 'менеджер', 'id': 4}>, 
-<Node id=5 labels=frozenset({'Давыдовы'}) 
-properties={'firstName': 'Александр', 'lastName': 'Давыдов',
-'bornDate': neo4j.time.DateTime(1973, 11, 26, 0, 0, 0.0),
-'middleName': 'Анатольевич', 'socialStatus': 'ученик-студент', 'id': 5}>) 
-type='DirectRelative' properties={}>
-```
+
 
 ## Список сущностей
 ### SQL:
-1. Node - сущность представляющая собой узел графа, имеет следующие атрибуты:
+_1. Node - сущность представляющая собой узел графа, имеет следующие атрибуты:_
 
 `id`: Int - уникальный идентификатор, генерируется neo4j
 
@@ -34,7 +24,8 @@ type='DirectRelative' properties={}>
 
 Также узел имеет метку `label`, в ней хранится информация - к какому семейному дереву относится данный узел
 
-2. Relation - отношение между узлами, имеет следующие атрибуты:
+_2. Relation - отношение между узлами, имеет следующие атрибуты:_
+
 `id`: Int - уникальный идентификатор, генерируется neo4j
 
 Также отношение имеет метку `label`, в ней хранится информация - каким именно отношением связаны два узла.
@@ -48,5 +39,57 @@ type='DirectRelative' properties={}>
 Это позволяет проще строить поисковые запросы и создавать отношения.
 
 ## Оценка объема информации:
+### Neo4j("чистый" объем):
+_1. Node:_
+
+`firstName`: str - 50B
+
+`lastName`: str - 50B
+
+`middleName`: str - 50B
+
+`bornDate`: Date - 4B
+
+`socialStatus`: str - 100B
+
+_2. Relation_
+
+`<Node1>`: Node - 254B
+
+`<Node2>`: Node - 254B
+
+Тогда чистый объем информации будет равен `N * size(Node) + M * size(Relation)` = 254N + 508M байт, где N - количество
+узлов, М - количество отношений между узлами
+
+### Neo4j(фактический объем):
+_1. Node:_
+
+`id` - 12B
+
+`firstName`: str - 50B
+
+`lastName`: str - 50B
+
+`middleName`: str - 50B
+
+`bornDate`: Date - 4B
+
+`socialStatus`: str - 100B
+
+`label` - 50B
+
+_2. Relation_
+
+`id` - 12B
+
+`<Node1>`: Node - 316B
+
+`<Node2>`: Node - 316B
+
+`label` - 50B
+
+Тогда фактический объем информации будет равен `N * size(Node) + M * size(Relation)` = 316N + 682M  байт, Где N
+
+**Избыточность модели данных Neo4j: (316N + 682M)/(254N + 508M)**
 
 
