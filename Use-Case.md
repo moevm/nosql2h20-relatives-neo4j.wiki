@@ -1,7 +1,5 @@
 # Макет пользовательского интерфейса
-![](https://sun9-55.userapi.com/impg/8lZ4UcTYMe7_lrh60KXArDjkPmyg90dvvePDog/oKMcmUnzMwo.jpg?size=1088x746&quality=96&proxy=1&sign=f3851955b2cb41d998071e1c3dd8ab75)
-# Дерево 
-![](https://sun9-52.userapi.com/impg/UzUO64zRlrdBRPmAnKYaIO-0IBHSM5i0IYBmug/hZTm8gft52I.jpg?size=1115x690&quality=96&proxy=1&sign=d912f1429fd4618c6664fc6681641557)
+![](https://github.com/moevm/nosql2h20-relatives-neo4j/blob/master/rsc/BD_USE_CASE.png)
 # Сценарии использования
 ## Сценарий использования: Просмотр родословного дерева
 ### Действующее лицо
