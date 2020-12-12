@@ -1,26 +1,28 @@
 # Схема БД
 ### SQL:
-![](https://img11.postila.ru/resize?w=371&src=%2Fdata%2F03%2F86%2F01%2F9e%2F0386019e668f0e1b94b838071ffc70872a21d5439a09f70fe9904e55e01044f5.png)
+![](https://github.com/moevm/nosql2h20-relatives-neo4j/blob/master/rsc/sql_d%20(1)%20(1).png?raw=true)
 
 ### Graph representation (NOSQL)
-![](https://img11.postila.ru/resize?w=451&src=%2Fdata%2F8d%2Fed%2Fd3%2Fae%2F8dedd3aec856924adb4794869ae5e03b4040561443bb57a7fd8d30962a15e74e.png)
+![](https://github.com/moevm/nosql2h20-relatives-neo4j/blob/master/rsc/bd_nosql_graph.png?raw=true)
 
 
 ## Список сущностей
 ### SQL:
 _1. Node - сущность представляющая собой узел графа, имеет следующие атрибуты:_
 
-`id`: Int - уникальный идентификатор, генерируется neo4j
+`id`: Int - уникальный идентификатор, генерируется neo4j 
 
-`firstName`: str - Имя человека
+`firstName`: str - Имя человека 50B
 
-`lastName`: str - Фамилия человека
+`lastName`: str - Фамилия человека - 
 
 `middleName`: str - Отчество человека
 
 `bornDate`: Date - Дата рождения
 
 `socialStatus`: str - Пару слов о себе
+
+`img` - Фотография человека (Путь на диске или URL)
 
 _2. RelativeRealtions - родословное отношение между людьми, имеет следующие атрибуты:_
 
@@ -38,32 +40,10 @@ _2. RelativeRealtions - родословное отношение между л�
 означающая тип отношения. В данный момент существует только один тип отношений - `DirectRelative`
 
 ## Оценка объема информации:
-### Neo4j("чистый" объем):
+### Neo4j:
 _1. Node:_
 
-`firstName`: str - 50B
-
-`lastName`: str - 50B
-
-`middleName`: str - 50B
-
-`bornDate`: Date - 4B
-
-`socialStatus`: str - 100B
-
-_2. Relation_
-
-`<Node1>`: Node - 254B
-
-`<Node2>`: Node - 254B
-
-Тогда чистый объем информации будет равен `N * size(Node) + M * size(Relation)` = 254N + 508M байт, где N - количество
-узлов, М - количество отношений между узлами
-
-### Neo4j(фактический объем):
-_1. Node:_
-
-`id` - 12B
+`id` - 4B
 
 `firstName`: str - 50B
 
@@ -77,18 +57,25 @@ _1. Node:_
 
 `label` - 50B
 
+`img` - 200B
+
+Sum: 508B
+
 _2. Relation_
 
-`id` - 12B
-
-`<Node1>`: Node - 316B
-
-`<Node2>`: Node - 316B
+`id` - 4B
 
 `label` - 50B
 
-Тогда фактический объем информации будет равен `N * size(Node) + M * size(Relation)` = 316N + 682M  байт, Где N
+Sum: 54B
 
-**Избыточность модели данных Neo4j: (316N + 682M)/(254N + 508M)**
+Пусть в дереве N узлов, M отношений => v = 508*N + 54*M
+
+Примем N = 13, M = 14(Случай дерева до прадедушек и прабабушек 1 из членов нашей команды) -> v = 7360B
+
+Пусть в базе данных 1000 генеалогических деревьев => V = 7360000B = 7,02Mb
+
+### SQL
+
 
 
