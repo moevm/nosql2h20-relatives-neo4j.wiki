@@ -171,6 +171,21 @@ VALUE (relation_id, person_id_1, person_id_2)
 
 Вывод - neo4j подходит лучше, для предметной области генеалогические деревья
 
+## Доп Задание
+### Mongo(Представление данных)
+```
+{
+"_id": <ObjectId>,
+"firstName": "Alexander",
+"lastName": "Davydov",
+"middleName": "Anatolyevich",
+"bornDate": <Timestamp>,
+"socialStatus": "student",
+"fatherId": <ObjectId>,
+"motherId": <ObjectId> 
+}
+```
+
 
 
 
