@@ -241,6 +241,13 @@ motherId: null
 
 Добавление связи между узлами
 ```
+db.users.updateOne(
+{
+_id: $id
+}, 
+{
+$set: {`fatherId` : $fatherId, `motherId`: $motherId}
+})
 ```
 
 
