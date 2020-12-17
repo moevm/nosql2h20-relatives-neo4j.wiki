@@ -181,10 +181,42 @@ VALUE (relation_id, person_id_1, person_id_2)
 "middleName": "Anatolyevich",
 "bornDate": <Timestamp>,
 "socialStatus": "student",
+"img": "/Home/imgs/img.jpg",
 "fatherId": <ObjectId>,
 "motherId": <ObjectId> 
 }
 ```
+### Список сущностей
+Каждое поле за исключением `fatherId`, `motherId` представляет собой ту же сущность как и в обзоре SQL-сущностей(см. первые пункты статьи)
+
+`fatherId` - это идентификатор отца, по умолчанию имеет значение `null`
+
+`motherId` - это идентификатор матери, по умолчанию имеет значение `null`
+### Оценка объема информации:
+`id`: Int - 4B
+
+`firstName`: String - 50B
+
+`lastName`: String - 50B
+
+`middleName`: String - 50B
+
+`bornDate`: Date - 4B
+
+`socialStatus`: String - 100B
+
+`img`: String - 200B
+
+`fatherId`: Int - 4B
+
+`motherId`: Int - 4B
+
+Sum: 466B
+
+Мы получаем довольно таки простой случай, где объем информации будет пропорционален числу сущностей в дереве => v = 466*N 
+
+Пусть мы имеем 1000 деревьев в среднем включающих 14 родственников => V = 14*466*1000 = 
+
 
 
 
