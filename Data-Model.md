@@ -221,7 +221,27 @@ Sum: 466B
 
 Избыточность модели Mongo: **466N/454N**
 
+### Запросы
 
+Добавление узла
+```
+db.familyTree.insertOne(
+{
+_id:1,
+firstName: "Alexander",
+lastName: "Davydov",
+middleName: "Anatolyevich",
+bornDate: new Date("1999-09-12"),
+socialStatus: "student",
+img: "/Home/imgs/img.jpg",
+fatherId: null,
+motherId: null 
+})
+```
+
+Добавление связи между узлами
+```
+```
 
 
 
