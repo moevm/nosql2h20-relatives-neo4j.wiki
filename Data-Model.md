@@ -1,9 +1,9 @@
 # Схема БД
 ### SQL:
-![](https://github.com/moevm/nosql2h20-relatives-neo4j/blob/master/rsc/sql_d%20(1)%20(1).png?raw=true)
+![](https://sun9-16.userapi.com/impg/zXa0HTWa73Ekd6h_fPVuFt4pCKjiIwvYwwDEww/Q_L1L6DowAk.jpg?size=381x207&quality=96&proxy=1&sign=14f3375f38e4debc37d0b2d615b7c41a&type=album)
 
 ### Graph representation (NOSQL)
-![](https://github.com/moevm/nosql2h20-relatives-neo4j/blob/master/rsc/bd_nosql_graph.png?raw=true)
+![](https://sun9-43.userapi.com/impg/GJ7hRt9mpgm53YNu7dE5s-2QEkMPjRbsJhW3tg/xnVBebHnwQg.jpg?size=461x174&quality=96&proxy=1&sign=c33f1f3b1fca31dae6a4c7bbe2500f8c&type=album)
 
 
 ## Список сущностей
@@ -17,6 +17,10 @@ _1. Person - сущность представляющая собой конкр
 `lastName`: str - Фамилия человека - 
 
 `middleName`: str - Отчество человека
+
+`sex`: str - Пол
+
+`educ`: str - Образование
 
 `bornDate`: Date - Дата рождения
 
@@ -52,6 +56,10 @@ _1. Node:_
 `middleName`: str - 50B
 
 `bornDate`: Date - 4B
+
+`sex`: str - 50B
+
+`educ`: str - 50B
 
 `socialStatus`: str - 100B
 
