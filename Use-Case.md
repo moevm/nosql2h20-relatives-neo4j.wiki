@@ -1,5 +1,5 @@
 # Макет пользовательского интерфейса
-![](https://github.com/moevm/nosql2h20-relatives-neo4j/blob/master/rsc/BD_USE_CASE.png)
+![](https://sun9-67.userapi.com/impg/muvyPm7pp6Vp13TZHJx3VYPLM1S1Fo6qW9Q-XQ/2b5mCSxvE0c.jpg?size=1842x2160&quality=96&proxy=1&sign=e22bcb139059a578c9220f83591088c3&type=album)
 # Сценарии использования
 ## Сценарий использования: Добавление/редактирование узла дерева
 ### Действующее лицо
