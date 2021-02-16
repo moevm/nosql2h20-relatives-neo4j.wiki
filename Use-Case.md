@@ -1,5 +1,5 @@
 # Макет пользовательского интерфейса
-![](https://sun9-67.userapi.com/impg/muvyPm7pp6Vp13TZHJx3VYPLM1S1Fo6qW9Q-XQ/2b5mCSxvE0c.jpg?size=1842x2160&quality=96&proxy=1&sign=e22bcb139059a578c9220f83591088c3&type=album)
+![](https://sun9-49.userapi.com/impg/7Ys8hrg0rZsUBu7ARxCdgkSz3KontmKg2cBwOg/TALk9G8mtU4.jpg?size=2560x1485&quality=96&proxy=1&sign=83d0fc1f8357ced4d7ffd764a2288635&type=album)
 # Сценарии использования
 ## Сценарий использования: Добавление/редактирование узла дерева
 ### Действующее лицо
